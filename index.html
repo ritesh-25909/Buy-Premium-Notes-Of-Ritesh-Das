@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Class 12 Science Notes | MahaBoard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Aurora background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(270deg, #7c5cff, #23d5ab, #ff6ec7, #23a6d5);
+      background-size: 800% 800%;
+      animation: aurora 18s ease infinite;
+      z-index: -3;
+    }
+    @keyframes aurora {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Stars */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+      animation: moveStars 120s linear infinite;
+      z-index: -2;
+      opacity: 0.6;
+    }
+    @keyframes moveStars {
+      from { background-position: 0 0; }
+      to { background-position: -10000px 5000px; }
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 450px;
+      aspect-ratio: 9/16;
+      background: rgba(15, 20, 40, 0.75);
+      border-radius: 22px;
+      overflow-y: auto;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+      padding: 22px;
+      backdrop-filter: blur(14px);
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      text-align: center;
+      background: linear-gradient(135deg, #7c5cff, #23d5ab);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glowText 3s infinite alternate;
+    }
+    @keyframes glowText {
+      from { text-shadow: 0 0 10px rgba(124,92,255,0.5); }
+      to { text-shadow: 0 0 20px rgba(35,213,171,0.8); }
+    }
+
+    p.intro {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #d1d5db;
+      margin: 12px 0 18px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+      animation: fadeIn 1s ease forwards;
+      opacity: 0;
+    }
+    .card:nth-child(1) { animation-delay: 0.2s; }
+    .card:nth-child(2) { animation-delay: 0.4s; }
+    .card:nth-child(3) { animation-delay: 0.6s; }
+    .card:nth-child(4) { animation-delay: 0.8s; }
+    .card:nth-child(5) { animation-delay: 1s; }
+    .card:nth-child(6) { animation-delay: 1.2s; }
+    .card.show { opacity: 1; }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: #23d5ab;
+      box-shadow: 0 12px 28px rgba(35,213,171,0.4);
+    }
+
+    .card h3 { margin-bottom: 6px; font-size: 1rem; color: #f9fafb; }
+    .price { font-size: 1.1rem; font-weight: 600; color: #23d5ab; margin-bottom: 8px; }
+    .card p { font-size: 0.8rem; color: #cbd5e1; margin-bottom: 10px; }
+
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      background: linear-gradient(135deg, #7c5cff, #23d5ab);
+      color: #fff;
+      font-size: 0.85rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin: 5px 0;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(35,213,171,0.7);
+    }
+
+    .hidden { display: none; margin-top: 10px; animation: fadeIn 0.8s ease; }
+
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+      font-size: 0.8rem;
+      color: #d1d5db;
+    }
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 10px 0;
+    }
+    .socials a img {
+      width: 26px; height: 26px; transition: transform 0.3s;
+    }
+    .socials a img:hover { transform: scale(1.2); }
+    .contact { font-size: 0.9rem; font-weight: 600; margin-top: 6px; color: #f3f4f6; }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <h1>Class 12 Science Notes</h1>
+    <p class="intro">Physics | Chemistry | Biology | Maths <br> Premium MH Board Notes</p>
+
+    <div class="grid">
+      <!-- 📘 Sample Notes Card -->
+      <div class="card">
+        <h3>📘 Sample Notes</h3>
+        <p>Check out free samples before purchasing.</p>
+        <a href="javascript:void(0)" class="btn" onclick="toggleSamples()">View Samples</a>
+        
+        <div id="sample-options" class="hidden">
+          <a href="https://drive.google.com/file/d/1EmwghZPckaQc7rGGyD0SYQL_FMSWZVga/view?usp=drivesdk" class="btn" target="_blank">📖 Simple Detailed Notes</a>
+          <a href="https://drive.google.com/file/d/1v8d4p2z34g2TY3FL8rW3AgNo2vdEbhjK/view?usp=drivesdk" class="btn" target="_blank">❓ Formulasheet</a>
+          <a href="https://ritesh-25909.github.io/chem/" class="btn" target="_blank">🃏 Flashcards</a>
+          <a href="https://drive.google.com/file/d/1ytZ4giLI0YbH6RrNYvdFd8nxPaUvsmEG/view?usp=drivesdk" class="btn" target="_blank">✍️ Extra Practice Questions</a>
+        </div>
+      </div>
+
+      <!-- Paid Notes Cards -->
+      <div class="card">
+        <h3>Single Chapter – Any Subject</h3>
+        <div class="price">₹39 Only</div>
+        <p>Buy notes for one chapter with complete derivations and examples.</p>
+        <a href="javascript:void(0)" class="btn" onclick="contactMessage('Single Chapter')">Get Chapter</a>
+      </div>
+
+      <div class="card">
+        <h3>Physics – Complete Notes</h3>
+        <div class="price">₹580</div>
+        <p>Full Physics notes with all derivations, formulas & solved examples.</p>
+        <a href="javascript:void(0)" class="btn" onclick="contactMessage('Physics')">Buy Physics</a>
+      </div>
+
+      <div class="card">
+        <h3>Chemistry – Complete Notes</h3>
+        <div class="price">₹580</div>
+        <p>Detailed Chemistry notes with reactions, trends & MCQs.</p>
+        <a href="javascript:void(0)" class="btn" onclick="contactMessage('Chemistry')">Buy Chemistry</a>
+      </div>
+
+      <div class="card">
+        <h3>Biology – Complete Notes</h3>
+        <div class="price">₹580</div>
+        <p>All diagrams, definitions & key points for quick revision.</p>
+        <a href="javascript:void(0)" class="btn" onclick="contactMessage('Biology')">Buy Biology</a>
+      </div>
+
+      <div class="card">
+        <h3>Mathematics – Complete Notes</h3>
+        <div class="price">₹580</div>
+        <p>All formulas, solved examples, theorems & exercises.</p>
+        <a href="javascript:void(0)" class="btn" onclick="contactMessage('Mathematics')">Buy Maths</a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="contact">📞 Contact: 9321844566</div>
+      <div class="socials">
+        <a href="https://www.instagram.com/scie.nceanimator" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png"></a>
+        <a href="https://whatsapp.com/channel/0029Vb5vGJp59PwYUO6GIn3G" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png"></a>
+        <a href="https://youtube.com/@meme__1004?si=IIrX5mtiv8hwpaTt" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png"></a>
+      </div>
+      <div>© 2025 Class 12 Science Notes</div>
+    </footer>
+  </div>
+
+  <script>
+    function toggleSamples() {
+      document.getElementById("sample-options").classList.toggle("hidden");
+    }
+
+    function contactMessage(subject) {
+      alert("📞 Please contact at this number: 9321844566 for " + subject + " Notes.");
+    }
+
+    const cards = document.querySelectorAll(".card");
+    window.onload = () => {
+      cards.forEach((c, i) => {
+        setTimeout(() => c.classList.add("show"), i * 200);
+      });
+    };
+  </script>
+</body>
+</html>
